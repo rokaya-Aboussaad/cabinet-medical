@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Accueil — Votre cabinet, plus simple que jamais</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    <link rel="stylesheet" th:href="@{/css/home.css}"/>
+</head>
+<body class="page-home">
+<header th:replace="~{fragments/layout :: header}"></header>
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+
+<main class="home-main">
+    <section class="home-hero" aria-labelledby="hero-title">
+        <div class="home-hero__glow" aria-hidden="true"></div>
+        <div class="home-hero__content">
+            <p class="home-hero__eyebrow">Gestion &amp; facturation</p>
+            <h2 id="hero-title" class="home-hero__title">
+                Votre cabinet, <span class="home-hero__title-accent">plus simple que jamais</span>
+            </h2>
+            <p class="home-hero__lead">
+                Médecins, catégories, médicaments et caisse — tout est regroupé
+                dans une interface claire pour gérer vos factures en quelques clics.
+            </p>
+            <div class="home-hero__actions">
+                <a class="home-btn home-btn--primary" th:href="@{/facturation}">
+                    <svg class="home-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-8 2a2 2 0 1 1-4 0 2 2 0 0 1 4 0z"/>
+                    </svg>
+                    Ouvrir la caisse
+                </a>
+                <a class="home-btn home-btn--ghost" th:href="@{/medecins}">Gérer les médecins</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="home-features" aria-labelledby="features-title">
+        <div class="home-features__header">
+            <h3 id="features-title" class="home-features__title">Tout ce dont vous avez besoin</h3>
+            <p class="home-features__subtitle">Quatre espaces de travail, une seule application.</p>
+        </div>
+        <div class="home-features__grid">
+            <a class="home-card" th:href="@{/medecins}">
+                <span class="home-card__icon home-card__icon--teal" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                </span>
+                <h4 class="home-card__title">Médecins</h4>
+                <p class="home-card__text">Ajoutez, modifiez et organisez votre équipe médicale.</p>
+                <span class="home-card__link">Accéder →</span>
+            </a>
+            <a class="home-card" th:href="@{/categories}">
+                <span class="home-card__icon home-card__icon--indigo" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                    </svg>
+                </span>
+                <h4 class="home-card__title">Catégories</h4>
+                <p class="home-card__text">Consultation, scanner, radio et autres prestations.</p>
+                <span class="home-card__link">Accéder →</span>
+            </a>
+            <a class="home-card" th:href="@{/medicaments}">
+                <span class="home-card__icon home-card__icon--amber" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                        <path d="M10.5 20.5 3.5 13.5 13 4l7 7-9.5 9.5z"/>
+                        <path d="m14 6 4 4"/>
+                    </svg>
+                </span>
+                <h4 class="home-card__title">Médicaments</h4>
+                <p class="home-card__text">Catalogue des produits avec prix à jour.</p>
+                <span class="home-card__link">Accéder →</span>
+            </a>
+            <a class="home-card home-card--highlight" th:href="@{/facturation}">
+                <span class="home-card__icon home-card__icon--emerald" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                        <rect x="2" y="5" width="20" height="14" rx="2"/>
+                        <path d="M2 10h20"/>
+                    </svg>
+                </span>
+                <h4 class="home-card__title">Facturation</h4>
+                <p class="home-card__text">Caisse, calcul automatique et export PDF.</p>
+                <span class="home-card__link">Ouvrir la caisse →</span>
+            </a>
+        </div>
+    </section>
+
+    <footer class="home-footer">
+        <p>Application locale — sans authentification, prête à l'emploi.</p>
+    </footer>
+</main>
+</body>
+</html>

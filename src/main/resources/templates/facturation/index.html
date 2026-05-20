@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Facturation')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+
+<main>
+    <!-- En-tête facture : code + date -->
+    <div class="card">
+        <h2>Facturation / Caisse</h2>
+        <div class="grid-2">
+            <div class="form-group">
+                <label>Code facture</label>
+                <input type="text" id="codeFacture" th:value="${code}" readonly/>
+            </div>
+            <div class="form-group">
+                <label>Date</label>
+                <input type="text" id="dateFacture" th:value="${date}" readonly/>
+            </div>
+        </div>
+    </div>
+
+    <!-- Partie services médicaux -->
+    <div class="card">
+        <h3>Services médicaux</h3>
+        <p>Ajoutez une ligne : choisissez la catégorie, le médecin, la quantité. Le montant se calcule automatiquement (prix × quantité).</p>
+
+        <div class="grid-2">
+            <div class="form-group">
+                <label>Catégorie</label>
+                <select id="selectCategorie">
+                    <option value="">-- Choisir --</option>
+                    <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.nomCategorie}"></option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Médecin</label>
+                <select id="selectMedecin" disabled>
+                    <option value="">-- Choisir une catégorie d'abord --</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Prix (DH)</label>
+                <input type="text" id="prixService" readonly placeholder="Automatique"/>
+            </div>
+            <div class="form-group">
+                <label>Quantité</label>
+                <input type="number" id="qteService" min="1" value="1"/>
+            </div>
+        </div>
+        <button type="button" class="btn btn-primary" id="btnAjouterService">+ Ajouter au panier services</button>
+
+        <table id="tableServices">
+            <thead>
+            <tr>
+                <th>Catégorie</th><th>Médecin</th><th>Prix</th><th>Qté</th><th>Montant</th><th></th>
+            </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <!-- Partie médicaments -->
+    <div class="card">
+        <h3>Médicaments</h3>
+        <div class="grid-2">
+            <div class="form-group">
+                <label>Médicament</label>
+                <select id="selectMedicament">
+                    <option value="">-- Choisir --</option>
+                    <option th:each="m : ${medicaments}" th:value="${m.id}"
+                            th:data-prix="${m.prix}" th:text="${m.nomMedicament + ' - ' + m.prix + ' DH'}"></option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Prix (DH)</label>
+                <input type="text" id="prixMedicament" readonly/>
+            </div>
+            <div class="form-group">
+                <label>Quantité</label>
+                <input type="number" id="qteMedicament" min="1" value="1"/>
+            </div>
+        </div>
+        <button type="button" class="btn btn-primary" id="btnAjouterMedicament">+ Ajouter au panier médicaments</button>
+
+        <table id="tableMedicaments">
+            <thead>
+            <tr>
+                <th>Médicament</th><th>Prix</th><th>Qté</th><th>Montant</th><th></th>
+            </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <!-- Totaux -->
+    <div class="card totaux">
+        <p>Services : <strong id="totalServices">0</strong> DH</p>
+        <p>Médicaments : <strong id="totalMedicaments">0</strong> DH</p>
+        <p class="total-final">TOTAL : <strong id="totalGeneral">0</strong> DH</p>
+    </div>
+
+    <div class="card">
+        <button type="button" class="btn btn-success" id="btnEnregistrer">Enregistrer la facture</button>
+        <button type="button" class="btn btn-warning" id="btnPdf" disabled>Imprimer PDF</button>
+        <p id="messageFacture" style="margin-top:1rem;"></p>
+    </div>
+</main>
+
+<script th:src="@{/js/facturation.js}"></script>
+</body>
+</html>

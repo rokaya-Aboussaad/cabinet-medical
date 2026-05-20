@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(titre)">
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title th:text="${titre}">Cabinet Médical</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<!-- En-tête et menu réutilisés sur toutes les pages -->
+<header th:fragment="header">
+    <h1>Votre cabinet, plus simple que jamais</h1>
+</header>
+<nav th:fragment="menu">
+    <a th:href="@{/}">Accueil</a>
+    <a th:href="@{/medecins}">Médecins</a>
+    <a th:href="@{/categories}">Catégories</a>
+    <a th:href="@{/medicaments}">Médicaments</a>
+    <a th:href="@{/facturation}">Facturation / Caisse</a>
+</nav>
+</body>
+</html>

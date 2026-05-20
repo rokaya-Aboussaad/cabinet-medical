@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Médecins')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+<main>
+    <div class="card">
+        <h2>Liste des médecins</h2>
+        <p th:if="${message}" class="alert-success" th:text="${message}"></p>
+        <a class="btn btn-primary" th:href="@{/medecins/ajouter}">+ Ajouter un médecin</a>
+        <table>
+            <thead>
+            <tr><th>ID</th><th>Nom</th><th>Catégorie</th><th>Prix (DH)</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="m : ${medecins}">
+                <td th:text="${m.id}"></td>
+                <td th:text="${m.nom}"></td>
+                <td th:text="${m.categorie.nomCategorie}"></td>
+                <td th:text="${m.prix}"></td>
+                <td>
+                    <a class="btn btn-warning" th:href="@{/medecins/modifier/{id}(id=${m.id})}">Modifier</a>
+                    <a class="btn btn-danger" th:href="@{/medecins/supprimer/{id}(id=${m.id})}"
+                       onclick="return confirm('Supprimer ce médecin ?');">Supprimer</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>
